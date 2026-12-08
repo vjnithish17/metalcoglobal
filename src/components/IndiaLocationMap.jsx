@@ -12,7 +12,7 @@ import './IndiaLocationMap.css';
 
 const IndiaMapScene = lazy(() => import('./IndiaMapScene'));
 
-const SVG_SHADES = ['#f3f7fa', '#e8eef5', '#eef4f9', '#e2ebf3', '#f5f8fc'];
+const SVG_SHADES = ['#f6f9fc', '#eef3f8', '#f2f6fa', '#e8eef4', '#fafcff'];
 
 function detectWebGLSupport() {
   if (typeof window === 'undefined') return false;
@@ -60,21 +60,11 @@ function IndiaMapSvgFallback({ hoveredId, setHoveredId, tiltStyle, reducedMotion
         role="img"
         aria-label="Metalco Extrusions Global LLP India Locations: Ahmedabad, Pune, Bengaluru, Chennai, Mysore Road, Dobbaspet"
       >
-        <defs>
-          <radialGradient id="indiaSurfaceGlow" cx="45%" cy="48%" r="60%">
-            <stop offset="0%" stopColor="#ffffff" />
-            <stop offset="65%" stopColor="#edf2f7" />
-            <stop offset="100%" stopColor="#dce5ee" />
-          </radialGradient>
-        </defs>
-
-        {/* Technical concentric radar rings */}
         <circle cx="475" cy="495" r="195" className="india-map-ring" />
         <circle cx="475" cy="495" r="295" className="india-map-ring" />
         <circle cx="475" cy="495" r="395" className="india-map-ring" />
         <circle cx="475" cy="495" r="445" className="india-map-ring india-map-ring--dashed" />
 
-        {/* India States with visible state boundaries */}
         <g>
           {INDIA_STATES.map((state, idx) => (
             <path
@@ -88,7 +78,6 @@ function IndiaMapSvgFallback({ hoveredId, setHoveredId, tiltStyle, reducedMotion
           ))}
         </g>
 
-        {/* Animated Connection Curves */}
         <g>
           {INDIA_CONNECTIONS.map((conn) => {
             const from = byId[conn.from];
@@ -108,7 +97,6 @@ function IndiaMapSvgFallback({ hoveredId, setHoveredId, tiltStyle, reducedMotion
           })}
         </g>
 
-        {/* Markers & Pins inside SVG */}
         {INDIA_LOCATIONS.map((loc) => {
           const [cx, cy] = loc.coords;
           const isHq = loc.role === 'hq';
@@ -137,7 +125,6 @@ function IndiaMapSvgFallback({ hoveredId, setHoveredId, tiltStyle, reducedMotion
         })}
       </svg>
 
-      {/* Positioned Crisp Labels synced to viewBox percentages */}
       {INDIA_LOCATIONS.map((loc) => {
         const leftPct = ((loc.coords[0] - INDIA_VIEWBOX.x) / INDIA_VIEWBOX.width) * 100;
         const topPct = ((loc.coords[1] - INDIA_VIEWBOX.y) / INDIA_VIEWBOX.height) * 100;
@@ -171,6 +158,7 @@ export default function IndiaLocationMap() {
   const { prefersReducedMotion } = useUI();
   const containerRef = useRef(null);
   const pointerRef = useRef({ x: 0, y: 0 });
+  const labelRefs = useRef({});
   const [hoveredId, setHoveredId] = useState(null);
   const [enable3D, setEnable3D] = useState(false);
   const [svgTilt, setSvgTilt] = useState({ rx: 3, ry: -2, mx: 50, my: 50 });
@@ -242,6 +230,7 @@ export default function IndiaLocationMap() {
               pointerRef={pointerRef}
               hoveredId={hoveredId}
               setHoveredId={setHoveredId}
+              labelRefs={labelRefs}
               reducedMotion={prefersReducedMotion}
             />
           </Suspense>
@@ -259,6 +248,44 @@ export default function IndiaLocationMap() {
                   }
             }
           />
+        )}
+
+        {/* Synced crisp pill labels for WebGL 3D scene */}
+        {enable3D && (
+          <div className="india-map-overlay" aria-label="Metalco Operating Locations">
+            {INDIA_LOCATIONS.map((loc) => {
+              const leftPct = ((loc.coords[0] - INDIA_VIEWBOX.x) / INDIA_VIEWBOX.width) * 100;
+              const topPct = ((loc.coords[1] - INDIA_VIEWBOX.y) / INDIA_VIEWBOX.height) * 100;
+              const active = hoveredId === loc.id;
+              return (
+                <div
+                  key={loc.id}
+                  ref={(el) => {
+                    if (el) labelRefs.current[loc.id] = el;
+                  }}
+                  className="india-map-anchor"
+                  style={{
+                    left: `${leftPct.toFixed(2)}%`,
+                    top: `${topPct.toFixed(2)}%`,
+                  }}
+                >
+                  <button
+                    type="button"
+                    className={`india-map-pill india-map-pill--${loc.role} india-map-pill--${loc.labelSide} ${
+                      active ? 'india-map-pill--active' : ''
+                    }`}
+                    onMouseEnter={() => setHoveredId(loc.id)}
+                    onMouseLeave={() => setHoveredId(null)}
+                    onFocus={() => setHoveredId(loc.id)}
+                    onBlur={() => setHoveredId(null)}
+                  >
+                    {loc.role !== 'facility' && <span className="india-map-pill__dot" aria-hidden="true" />}
+                    <span className="india-map-pill__text">{loc.label}</span>
+                  </button>
+                </div>
+              );
+            })}
+          </div>
         )}
       </div>
       <div className="india-map-sheen" aria-hidden="true" />

@@ -7,83 +7,152 @@
   max-width: 58ch;
 }
 
+.contact-main {
+  padding-block: clamp(2.25rem, 3.8vw, 3.25rem);
+}
+
 .contact-grid {
   display: grid;
-  grid-template-columns: 0.85fr 1.15fr;
-  gap: clamp(2rem, 4.5vw, 4rem);
-  align-items: start;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+  align-items: center;
 }
 
-.contact-info {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
+.contact-map-col {
+  width: 100%;
+  min-width: 0;
 }
 
-.contact-info__card,
 .contact-form-panel {
-  padding: clamp(1.75rem, 3.5vw, 2.5rem);
+  padding: clamp(1.65rem, 3vw, 2.35rem);
   border-radius: var(--radius-md);
   background-color: var(--bg-pure-white);
   border: 1px solid var(--border-light-strong);
   box-shadow: var(--shadow-light-card);
 }
 
-.contact-info__list {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
+/* Three compact horizontal contact detail cards below both columns */
+.contact-cards-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.35rem;
+  margin-top: clamp(1.75rem, 3vw, 2.35rem);
+  align-items: stretch;
 }
 
-.contact-info__list li {
+.contact-strip-card {
   display: flex;
   align-items: flex-start;
   gap: 1rem;
-  padding-bottom: 1.35rem;
-  border-bottom: 1px solid var(--border-light-subtle);
+  height: 100%;
+  padding: 1.3rem 1.4rem;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-pure-white);
+  border: 1px solid var(--border-light-strong);
+  box-shadow: 0 10px 26px -16px rgba(16, 20, 25, 0.14);
+  transition: transform 0.28s var(--ease-out-expo),
+    border-color 0.28s ease,
+    box-shadow 0.28s ease;
 }
 
-.contact-info__list li:last-child {
-  padding-bottom: 0;
-  border-bottom: none;
+.contact-strip-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-blue);
+  box-shadow: 0 20px 38px -18px rgba(16, 20, 25, 0.22);
 }
 
-.contact-info__icon {
-  width: 40px;
-  height: 40px;
+.contact-strip-card__icon {
+  width: 42px;
+  height: 42px;
   border-radius: var(--radius-sm);
   display: grid;
   place-items: center;
   background-color: var(--accent-blue-soft);
-  border: 1px solid rgba(52, 126, 182, 0.35);
+  border: 1px solid rgba(52, 126, 182, 0.3);
   color: var(--accent-blue);
   flex-shrink: 0;
+  transition: transform 0.3s var(--ease-out-expo),
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
 }
 
-.contact-info__val {
-  display: block;
-  margin-top: 0.25rem;
+.contact-strip-card:hover .contact-strip-card__icon {
+  transform: scale(1.08) rotate(-4deg);
+  background-color: var(--accent-blue);
+  border-color: var(--accent-blue);
+  color: var(--bg-pure-white);
+}
+
+.contact-strip-card__body {
+  min-width: 0;
+  flex: 1;
+}
+
+.contact-strip-card__title {
   font-family: var(--font-display);
-  font-size: 1.05rem;
-  font-weight: 600;
+  font-size: 0.96rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
   color: var(--text-dark);
-  word-break: break-word;
+  margin-bottom: 0.28rem;
 }
 
-a.contact-info__val:hover {
+.contact-strip-card__val {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--text-dark-secondary);
+  word-break: break-word;
+  transition: color 0.2s ease;
+}
+
+a.contact-strip-card__val:hover {
   color: var(--accent-blue);
 }
 
-.contact-info__address {
-  margin-top: 0.25rem;
+.contact-strip-card__address {
   font-style: normal;
-  font-size: 0.95rem;
-  line-height: 1.6;
+  font-size: 0.9rem;
+  line-height: 1.5;
   color: var(--text-dark-secondary);
 }
 
 @media (max-width: 960px) {
   .contact-grid {
     grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .contact-cards-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contact-strip-card--address {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .contact-cards-row {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .contact-strip-card--address {
+    grid-column: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-strip-card,
+  .contact-strip-card__icon {
+    transition: none;
+  }
+
+  .contact-strip-card:hover,
+  .contact-strip-card:hover .contact-strip-card__icon {
+    transform: none;
   }
 }

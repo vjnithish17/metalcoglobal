@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { Html } from '@react-three/drei';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import {
   INDIA_CONNECTIONS,
@@ -9,8 +8,8 @@ import {
   toWorldCoords,
 } from '../data/indiaMapData';
 
-// Soft subtle metallic palette cycling across states matching the light silver reference surface
-const STATE_SHADES = ['#f1f5f9', '#e8eef5', '#eef3f8', '#e3ebf3', '#f4f7fb'];
+// Bright silver-white metallic palette matching the reference map surface
+const STATE_SHADES = ['#f6f9fc', '#eef3f8', '#f2f6fa', '#e8eef4', '#fafcff'];
 
 function buildStateGeometries() {
   const extrudeSettings = {
@@ -35,7 +34,7 @@ function buildStateGeometries() {
         const [wx, wy] = toWorldCoords(sx, sy, 0);
         if (ptIdx === 0) shape.moveTo(wx, wy);
         else shape.lineTo(wx, wy);
-        linePts.push(new THREE.Vector3(wx, wy, 0.162));
+        linePts.push(new THREE.Vector3(wx, wy, 0.163));
       });
       shape.closePath();
       if (linePts.length > 0) linePts.push(linePts[0].clone());
@@ -77,20 +76,13 @@ function TechBackdropRings({ reducedMotion }) {
     return new THREE.BufferGeometry().setFromPoints(pts);
   }, []);
 
-  useEffect(() => {
-    return () => {
-      ringGeometries.forEach((g) => g.dispose());
-      dashedGeo.dispose();
-    };
-  }, [ringGeometries, dashedGeo]);
-
   const dashedLine = useMemo(() => {
     const mat = new THREE.LineDashedMaterial({
       color: '#2497c7',
-      dashSize: 0.12,
+      dashSize: 0.14,
       gapSize: 0.14,
       transparent: true,
-      opacity: 0.3,
+      opacity: 0.34,
     });
     const line = new THREE.Line(dashedGeo, mat);
     line.computeLineDistances();
@@ -99,9 +91,11 @@ function TechBackdropRings({ reducedMotion }) {
 
   useEffect(() => {
     return () => {
+      ringGeometries.forEach((g) => g.dispose());
+      dashedGeo.dispose();
       dashedLine.material.dispose();
     };
-  }, [dashedLine]);
+  }, [ringGeometries, dashedGeo, dashedLine]);
 
   useFrame((_, delta) => {
     if (reducedMotion || !dashedRef.current) return;
@@ -109,13 +103,13 @@ function TechBackdropRings({ reducedMotion }) {
   });
 
   return (
-    <group position={[0.1, -0.25, 0]}>
+    <group position={[0.1, -0.15, 0]}>
       {ringGeometries.map((geo, idx) => (
         <lineLoop key={idx} geometry={geo}>
           <lineBasicMaterial
-            color="#38a6d3"
+            color="#34a5d3"
             transparent
-            opacity={0.14 + (idx % 2) * 0.06}
+            opacity={0.16 + (idx % 2) * 0.08}
           />
         </lineLoop>
       ))}
@@ -137,7 +131,7 @@ function ConnectionArc({ fromPos, toPos, primary, index, highlighted, reducedMot
   }, [fromPos, toPos]);
 
   const tubeGeo = useMemo(
-    () => new THREE.TubeGeometry(curve, 36, primary ? 0.016 : 0.011, 8, false),
+    () => new THREE.TubeGeometry(curve, 36, primary ? 0.017 : 0.011, 8, false),
     [curve, primary]
   );
 
@@ -156,12 +150,12 @@ function ConnectionArc({ fromPos, toPos, primary, index, highlighted, reducedMot
         <meshBasicMaterial
           color={highlighted ? '#0c7fb0' : primary ? '#1fa2cf' : '#57b9dc'}
           transparent
-          opacity={highlighted ? 0.95 : primary ? 0.72 : 0.42}
+          opacity={highlighted ? 0.96 : primary ? 0.78 : 0.44}
         />
       </mesh>
       {!reducedMotion && (
         <mesh ref={pulseRef}>
-          <sphereGeometry args={[primary ? 0.036 : 0.025, 12, 12]} />
+          <sphereGeometry args={[primary ? 0.038 : 0.026, 12, 12]} />
           <meshBasicMaterial color="#ffffff" />
         </mesh>
       )}
@@ -183,19 +177,23 @@ function LocationMarker({ location, isHovered, onHover, reducedMotion }) {
     if (reducedMotion || !ringRef.current) return;
     const t = clock.getElapsedTime();
     const phase = (t * 0.72 + (isHq ? 0 : 0.35)) % 1;
-    const scale = 1 + phase * (isHq ? 1.55 : 1.15);
+    const scale = 1 + phase * (isHq ? 1.65 : 1.2);
     ringRef.current.scale.set(scale, scale, 1);
-    ringRef.current.material.opacity = (1 - phase) * (isHovered ? 0.72 : isHq ? 0.56 : 0.38);
+    ringRef.current.material.opacity = (1 - phase) * (isHovered ? 0.75 : isHq ? 0.58 : 0.42);
   });
 
-  const pinRadius = isHq ? 0.105 : isFacility ? 0.056 : 0.085;
-  const pinColor = isHq ? '#152942' : '#1b99c4';
+  const pinRadius = isHq ? 0.115 : isFacility ? 0.062 : 0.092;
+  const pinColor = isHq ? '#132842' : '#1898c6';
 
   return (
-    <group position={pos}>
+    <group
+      position={pos}
+      onPointerOver={() => onHover(location.id)}
+      onPointerOut={() => onHover(null)}
+    >
       {/* Animated cyan pulsing ring */}
       <mesh ref={ringRef} position={[0, 0, -0.005]}>
-        <ringGeometry args={[pinRadius * 1.05, pinRadius * 1.48, 32]} />
+        <ringGeometry args={[pinRadius * 1.05, pinRadius * 1.5, 32]} />
         <meshBasicMaterial
           color={isHq ? '#239cc7' : '#2fb7e0'}
           transparent
@@ -206,70 +204,52 @@ function LocationMarker({ location, isHovered, onHover, reducedMotion }) {
 
       {/* Soft steady glow disc */}
       <mesh position={[0, 0, -0.01]}>
-        <circleGeometry args={[pinRadius * 1.75, 24]} />
+        <circleGeometry args={[pinRadius * 1.8, 24]} />
         <meshBasicMaterial
-          color={isHq ? '#152942' : '#35b9e3'}
+          color={isHq ? '#132842' : '#35b9e3'}
           transparent
-          opacity={isHovered ? 0.28 : 0.14}
+          opacity={isHovered ? 0.3 : 0.16}
         />
       </mesh>
 
       {/* Raised 3D marker cap */}
       <mesh
         rotation={[Math.PI / 2, 0, 0]}
-        position={[0, 0, isHq ? 0.045 : 0.028]}
-        scale={isHovered ? 1.18 : 1}
+        position={[0, 0, isHq ? 0.048 : 0.03]}
+        scale={isHovered ? 1.2 : 1}
       >
-        <cylinderGeometry args={[pinRadius, pinRadius * 1.12, isHq ? 0.075 : 0.05, 24]} />
+        <cylinderGeometry args={[pinRadius, pinRadius * 1.12, isHq ? 0.08 : 0.055, 24]} />
         <meshStandardMaterial
           color={pinColor}
-          metalness={0.35}
-          roughness={0.28}
+          metalness={0.32}
+          roughness={0.26}
         />
       </mesh>
 
       {/* Crisp white inner pin core */}
-      <mesh position={[0, 0, isHq ? 0.088 : 0.058]}>
-        <sphereGeometry args={[pinRadius * 0.44, 16, 16]} />
+      <mesh position={[0, 0, isHq ? 0.095 : 0.062]}>
+        <sphereGeometry args={[pinRadius * 0.45, 16, 16]} />
         <meshBasicMaterial color="#ffffff" />
       </mesh>
-
-      {/* Anchored crisp pill label matching reference screenshot */}
-      <Html
-        position={[0, 0, isHq ? 0.11 : 0.075]}
-        zIndexRange={[10, 0]}
-        style={{ pointerEvents: 'none' }}
-      >
-        <div
-          className={`india-map-pill india-map-pill--${location.role} india-map-pill--${location.labelSide} ${
-            isHovered ? 'india-map-pill--active' : ''
-          }`}
-          onMouseEnter={() => onHover(location.id)}
-          onMouseLeave={() => onHover(null)}
-          style={{ pointerEvents: 'auto' }}
-        >
-          {!isFacility && (
-            <span className="india-map-pill__dot" aria-hidden="true" />
-          )}
-          <span className="india-map-pill__text">{location.label}</span>
-        </div>
-      </Html>
     </group>
   );
 }
 
-function IndiaReliefContent({ pointerRef, hoveredId, setHoveredId, reducedMotion }) {
+function IndiaReliefContent({ pointerRef, hoveredId, setHoveredId, labelRefs, reducedMotion }) {
   const groupRef = useRef(null);
   const sweepLightRef = useRef(null);
+  const { camera } = useThree();
   const states = useMemo(() => buildStateGeometries(), []);
 
   const locationMap = useMemo(() => {
     const map = {};
     for (const loc of INDIA_LOCATIONS) {
-      map[loc.id] = toWorldCoords(loc.coords[0], loc.coords[1], 0.18);
+      map[loc.id] = toWorldCoords(loc.coords[0], loc.coords[1], 0.185);
     }
     return map;
   }, []);
+
+  const scratchVec = useMemo(() => new THREE.Vector3(), []);
 
   useEffect(() => {
     return () => {
@@ -285,18 +265,36 @@ function IndiaReliefContent({ pointerRef, hoveredId, setHoveredId, reducedMotion
 
     if (groupRef.current) {
       if (reducedMotion) {
-        groupRef.current.rotation.set(-0.05, 0.02, 0);
+        groupRef.current.rotation.set(-0.04, 0.02, 0);
         groupRef.current.position.y = 0;
       } else {
         const px = pointerRef.current.x;
         const py = pointerRef.current.y;
         const floatY = Math.sin(t * 0.95) * 0.045;
-        const targetRx = -0.065 + -py * 0.1 + Math.cos(t * 0.65) * 0.012;
-        const targetRy = 0.025 + px * 0.115 + Math.sin(t * 0.52) * 0.016;
+        const targetRx = -0.055 + -py * 0.095 + Math.cos(t * 0.65) * 0.012;
+        const targetRy = 0.02 + px * 0.11 + Math.sin(t * 0.52) * 0.016;
 
         groupRef.current.position.y = THREE.MathUtils.lerp(groupRef.current.position.y, floatY, 0.08);
         groupRef.current.rotation.x = THREE.MathUtils.lerp(groupRef.current.rotation.x, targetRx, 0.08);
         groupRef.current.rotation.y = THREE.MathUtils.lerp(groupRef.current.rotation.y, targetRy, 0.08);
+      }
+
+      groupRef.current.updateMatrixWorld();
+
+      // Sync crisp 2D DOM pill overlays to exact projected 3D pin positions
+      const refs = labelRefs.current;
+      if (refs) {
+        for (const loc of INDIA_LOCATIONS) {
+          const domNode = refs[loc.id];
+          if (!domNode) continue;
+          const base = locationMap[loc.id];
+          const zLift = loc.role === 'hq' ? 0.28 : 0.24;
+          scratchVec.set(base[0], base[1], zLift).applyMatrix4(groupRef.current.matrixWorld).project(camera);
+          const leftPct = (scratchVec.x * 0.5 + 0.5) * 100;
+          const topPct = (-scratchVec.y * 0.5 + 0.5) * 100;
+          domNode.style.left = `${leftPct.toFixed(2)}%`;
+          domNode.style.top = `${topPct.toFixed(2)}%`;
+        }
       }
     }
 
@@ -308,30 +306,20 @@ function IndiaReliefContent({ pointerRef, hoveredId, setHoveredId, reducedMotion
 
   return (
     <>
-      <ambientLight intensity={1.08} color="#eef7fc" />
-      <directionalLight position={[4, 6, 8]} intensity={1.15} color="#ffffff" />
-      <directionalLight position={[-5, -3, 5]} intensity={0.48} color="#8ed5f0" />
+      <ambientLight intensity={1.32} color="#f4faff" />
+      <directionalLight position={[4, 6, 9]} intensity={1.1} color="#ffffff" />
+      <directionalLight position={[-5, -3, 5]} intensity={0.45} color="#8ed5f0" />
       <pointLight
         ref={sweepLightRef}
         position={[2, 2, 4.5]}
-        intensity={9.5}
+        intensity={8.5}
         distance={14}
         decay={1.8}
-        color="#d7f3ff"
+        color="#dcf5ff"
       />
 
       <group ref={groupRef}>
         <TechBackdropRings reducedMotion={reducedMotion} />
-
-        {/* Subtle depth shadow halo under floating India plate */}
-        <mesh position={[0.08, -0.1, -0.14]}>
-          <planeGeometry args={[7.4, 7.6]} />
-          <meshBasicMaterial
-            color="#467999"
-            transparent
-            opacity={0.075}
-          />
-        </mesh>
 
         {/* Extruded Indian States & UTs */}
         <group>
@@ -340,16 +328,16 @@ function IndiaReliefContent({ pointerRef, hoveredId, setHoveredId, reducedMotion
               <mesh geometry={st.geometry}>
                 <meshPhysicalMaterial
                   color={st.color}
-                  metalness={0.22}
-                  roughness={0.38}
-                  clearcoat={0.42}
-                  clearcoatRoughness={0.28}
+                  metalness={0.18}
+                  roughness={0.34}
+                  clearcoat={0.4}
+                  clearcoatRoughness={0.26}
                 />
               </mesh>
               {st.borderLines.map((lineGeo, lineIdx) => (
                 <lineLoop key={lineIdx} geometry={lineGeo}>
                   <lineBasicMaterial
-                    color="#7f95ab"
+                    color="#8aa0b5"
                     transparent
                     opacity={0.78}
                   />
@@ -378,7 +366,7 @@ function IndiaReliefContent({ pointerRef, hoveredId, setHoveredId, reducedMotion
           );
         })}
 
-        {/* Animated Markers & Labels */}
+        {/* Animated 3D Marker Pins */}
         {INDIA_LOCATIONS.map((loc) => (
           <LocationMarker
             key={loc.id}
@@ -393,11 +381,11 @@ function IndiaReliefContent({ pointerRef, hoveredId, setHoveredId, reducedMotion
   );
 }
 
-export default function IndiaMapScene({ pointerRef, hoveredId, setHoveredId, reducedMotion }) {
+export default function IndiaMapScene({ pointerRef, hoveredId, setHoveredId, labelRefs, reducedMotion }) {
   return (
     <Canvas
       dpr={[1, 2]}
-      camera={{ position: [0.06, -0.18, 11.4], fov: 37, near: 0.1, far: 40 }}
+      camera={{ position: [-0.1, -0.02, 13.7], fov: 36, near: 0.1, far: 45 }}
       gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
       style={{ width: '100%', height: '100%' }}
     >
@@ -405,6 +393,7 @@ export default function IndiaMapScene({ pointerRef, hoveredId, setHoveredId, red
         pointerRef={pointerRef}
         hoveredId={hoveredId}
         setHoveredId={setHoveredId}
+        labelRefs={labelRefs}
         reducedMotion={reducedMotion}
       />
     </Canvas>

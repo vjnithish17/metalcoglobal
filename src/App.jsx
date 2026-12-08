@@ -4,6 +4,7 @@ import { AnimatePresence } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Loader from './components/Loader';
+import IntroLoader from './components/IntroLoader';
 import { UIProvider } from './context/UIContext';
 import { LanguageProvider, useLanguage } from './i18n/LanguageContext';
 import { configureGSAP } from './animations/gsapConfig';
@@ -38,6 +39,7 @@ function AppShell() {
 
   return (
     <div className="app-root" dir={dir}>
+      <IntroLoader />
       <ScrollToTop />
       <Navbar />
       <main id="main-content">

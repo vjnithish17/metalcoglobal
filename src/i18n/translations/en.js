@@ -31,6 +31,7 @@ const en = {
     scrollToExplore: 'Scroll to Explore',
     frontendDemoTag: 'Frontend Demo Mode · Backend Integration Pending',
     loading: 'Loading Metalco Experience',
+    welcomeIntro: 'WELCOME TO METALCO EXTRUSIONS',
     addressLines: [
       'Sundhar Industrial Compound,',
       'Bengaluru,',
@@ -394,6 +395,8 @@ const en = {
       'Have a requirement, enquiry, or partnership opportunity? Reach out to our team for product details, quotations, or support. We are here to assist you.',
     directEyebrow: 'Direct Channels',
     phoneLabel: 'Phone',
+    callUsLabel: 'Call Us',
+    emailUsLabel: 'Email Us',
     emailLabel: 'Email',
     headOfficeLabel: 'Head Office',
     regionsLabel: 'Operating Regions',

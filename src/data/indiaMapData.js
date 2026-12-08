@@ -55,14 +55,14 @@ export const INDIA_LOCATIONS = [
     id: 'mysore-road',
     label: 'Mysore Road',
     role: 'facility',
-    coords: [331.5,803.7],
+    coords: [336, 797],
     labelSide: 'left',
   },
   {
     id: 'dobbaspet',
     label: 'Dobbaspet',
     role: 'facility',
-    coords: [315.5,831.7],
+    coords: [324, 836],
     labelSide: 'left',
   },
 ];

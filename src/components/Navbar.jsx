@@ -4,6 +4,8 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Check, ChevronDown, Globe, Menu, X } from 'lucide-react';
 import logoWhite from '../assets/icons/logo-full-white.png';
 import { useLanguage } from '../i18n/LanguageContext';
+import { useUI } from '../context/UIContext';
+import { EASE_INDUSTRIAL } from '../animations/motionVariants';
 import './Navbar.css';
 
 export default function Navbar() {
@@ -14,7 +16,8 @@ export default function Navbar() {
   const langMenuRef = useRef(null);
   const langBtnRef = useRef(null);
   const location = useLocation();
-  const { language, setLanguage, languages, currentLanguage, t } = useLanguage();
+  const { language, setLanguage, languages, currentLanguage, isRtl, t } = useLanguage();
+  const { prefersReducedMotion } = useUI();
 
   const navItems = [
     { to: '/', label: t.nav.home, end: true },
@@ -79,35 +82,57 @@ export default function Navbar() {
   };
 
   return (
-    <header className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}>
+    <motion.header
+      className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}
+      initial={prefersReducedMotion ? false : { opacity: 0, y: -14 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.55, ease: EASE_INDUSTRIAL }}
+    >
       <div className="container navbar__inner">
         <Link to="/" className="navbar__brand" aria-label={t.nav.home}>
-          <img
-            src={logoWhite}
-            alt="Metalco Extrusions Global LLP"
-            className="navbar__logo"
-            width="176"
-            height="55"
-          />
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, x: isRtl ? 14 : -14 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.5, delay: 0.08, ease: EASE_INDUSTRIAL }}
+          >
+            <img
+              src={logoWhite}
+              alt="Metalco Extrusions Global LLP"
+              className="navbar__logo"
+              width="176"
+              height="55"
+            />
+          </motion.div>
         </Link>
 
         <nav className="navbar__links" aria-label={t.nav.home}>
-          {navItems.map((item) => (
-            <NavLink
+          {navItems.map((item, idx) => (
+            <motion.div
               key={item.to}
-              to={item.to}
-              end={item.end}
-              className={({ isActive }) =>
-                `navbar__link ${isActive ? 'navbar__link--active' : ''}`
-              }
+              initial={prefersReducedMotion ? false : { opacity: 0, y: -6 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.42, delay: 0.1 + idx * 0.035, ease: EASE_INDUSTRIAL }}
             >
-              <span>{item.label}</span>
-              <span className="navbar__indicator" aria-hidden="true" />
-            </NavLink>
+              <NavLink
+                to={item.to}
+                end={item.end}
+                className={({ isActive }) =>
+                  `navbar__link ${isActive ? 'navbar__link--active' : ''}`
+                }
+              >
+                <span>{item.label}</span>
+                <span className="navbar__indicator" aria-hidden="true" />
+              </NavLink>
+            </motion.div>
           ))}
         </nav>
 
-        <div className="navbar__actions">
+        <motion.div
+          className="navbar__actions"
+          initial={prefersReducedMotion ? false : { opacity: 0, y: -6 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, delay: 0.24, ease: EASE_INDUSTRIAL }}
+        >
           <div className="lang-switcher" ref={langMenuRef}>
             <button
               ref={langBtnRef}
@@ -133,10 +158,10 @@ export default function Navbar() {
                   className="lang-switcher__menu"
                   role="listbox"
                   aria-label={t.nav.languageLabel}
-                  initial={{ opacity: 0, y: 8, scale: 0.97 }}
+                  initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 10, scale: 0.96 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: 6, scale: 0.97 }}
-                  transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                  exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 6, scale: 0.96 }}
+                  transition={{ duration: 0.2, ease: EASE_INDUSTRIAL }}
                 >
                   <div className="lang-switcher__header">
                     <span className="tech-label">{t.nav.languageLabel}</span>
@@ -169,9 +194,8 @@ export default function Navbar() {
 
           <Link to="/contact" className="btn btn--primary btn--sm navbar__cta">
             <span>{t.nav.requestQuote}</span>
-            <ArrowUpRight size={15} strokeWidth={2.2} className="rtl-flip" />
+            <ArrowUpRight size={15} strokeWidth={2.2} className="navbar__cta-arrow rtl-flip" />
           </Link>
-
 
           <button
             type="button"
@@ -183,7 +207,7 @@ export default function Navbar() {
           >
             {mobileOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
-        </div>
+        </motion.div>
       </div>
 
       <span
@@ -197,25 +221,31 @@ export default function Navbar() {
           <motion.div
             id="mobile-nav-drawer"
             className="navbar__mobile"
-            initial={{ opacity: 0, y: -16 }}
+            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -14 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -16 }}
-            transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -14 }}
+            transition={{ duration: 0.28, ease: EASE_INDUSTRIAL }}
           >
             <div className="container navbar__mobile-inner">
               <div className="navbar__mobile-links">
                 {navItems.map((item, idx) => (
-                  <NavLink
+                  <motion.div
                     key={item.to}
-                    to={item.to}
-                    end={item.end}
-                    className={({ isActive }) =>
-                      `navbar__mobile-link ${isActive ? 'navbar__mobile-link--active' : ''}`
-                    }
+                    initial={prefersReducedMotion ? false : { opacity: 0, x: isRtl ? 14 : -14 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.28, delay: 0.04 * idx, ease: EASE_INDUSTRIAL }}
                   >
-                    <span className="tech-label">0{idx + 1}</span>
-                    <span>{item.label}</span>
-                  </NavLink>
+                    <NavLink
+                      to={item.to}
+                      end={item.end}
+                      className={({ isActive }) =>
+                        `navbar__mobile-link ${isActive ? 'navbar__mobile-link--active' : ''}`
+                      }
+                    >
+                      <span className="tech-label">0{idx + 1}</span>
+                      <span>{item.label}</span>
+                    </NavLink>
+                  </motion.div>
                 ))}
               </div>
 
@@ -241,15 +271,15 @@ export default function Navbar() {
                   </div>
                 </div>
 
-                <Link to="/contact" className="btn btn--accent" style={{ width: '100%' }}>
+                <Link to="/contact" className="btn btn--accent navbar__cta-mobile" style={{ width: '100%' }}>
                   <span>{t.nav.requestQuote}</span>
-                  <ArrowUpRight size={16} className="rtl-flip" />
+                  <ArrowUpRight size={16} className="navbar__cta-arrow rtl-flip" />
                 </Link>
               </div>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </motion.header>
   );
 }

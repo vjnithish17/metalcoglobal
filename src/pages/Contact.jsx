@@ -1,6 +1,6 @@
 import { useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Clock, Mail, MapPin, Phone } from 'lucide-react';
+import { Mail, MapPin, Phone } from 'lucide-react';
 import PageTransition from '../components/PageTransition';
 import PageBackdrop from '../components/PageBackdrop';
 import ContactForm from '../components/ContactForm';
@@ -9,7 +9,7 @@ import { COMPANY } from '../data/company';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useUI } from '../context/UIContext';
 import { useLanguage } from '../i18n/LanguageContext';
-import { fadeUpVariants } from '../animations/motionVariants';
+import { fadeUpVariants, staggerContainerVariants } from '../animations/motionVariants';
 import './Contact.css';
 
 export default function Contact() {
@@ -40,94 +40,84 @@ export default function Contact() {
         </div>
       </section>
 
-      <section className="section surface-light">
-        <div className="container contact-grid">
-          <motion.div
-            className="contact-info"
-            initial={prefersReducedMotion ? false : 'hidden'}
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.05 }}
-            variants={fadeUpVariants}
-          >
-            <IndiaLocationMap />
+      <section className="section surface-light contact-main">
+        <div className="container">
+          <div className="contact-grid">
+            <motion.div
+              className="contact-map-col"
+              initial={prefersReducedMotion ? false : 'hidden'}
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.05 }}
+              variants={fadeUpVariants}
+            >
+              <IndiaLocationMap />
+            </motion.div>
 
-            <div className="contact-info__card">
-              <span className="eyebrow">{c.directEyebrow}</span>
-              <h2 className="heading-md" style={{ marginBottom: '1.5rem' }}>
-                Metalco Extrusions Global LLP
+            <motion.div
+              className="contact-form-panel"
+              initial={prefersReducedMotion ? false : 'hidden'}
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.05 }}
+              variants={fadeUpVariants}
+              custom={0.1}
+            >
+              <span className="eyebrow">{c.formEyebrow}</span>
+              <h2 className="heading-md" style={{ marginBottom: '0.5rem' }}>
+                {c.formHeading}
               </h2>
+              <p className="lead" style={{ fontSize: '0.96rem', marginBottom: '1.75rem' }}>
+                {c.formSub}
+              </p>
+              <ContactForm defaultProduct={defaultProduct} />
+            </motion.div>
+          </div>
 
-              <ul className="contact-info__list">
-                <li>
-                  <div className="contact-info__icon">
-                    <Phone size={18} />
-                  </div>
-                  <div>
-                    <span className="tech-label">{c.phoneLabel}</span>
-                    <a href={COMPANY.contact.phoneHref} className="contact-info__val" dir="ltr">
-                      {COMPANY.contact.phone}
-                    </a>
-                  </div>
-                </li>
-
-                <li>
-                  <div className="contact-info__icon">
-                    <Mail size={18} />
-                  </div>
-                  <div>
-                    <span className="tech-label">{c.emailLabel}</span>
-                    <a href={COMPANY.contact.emailHref} className="contact-info__val" dir="ltr">
-                      {COMPANY.contact.email}
-                    </a>
-                  </div>
-                </li>
-
-                <li>
-                  <div className="contact-info__icon">
-                    <MapPin size={18} />
-                  </div>
-                  <div>
-                    <span className="tech-label">{c.headOfficeLabel}</span>
-                    <address className="contact-info__address">
-                      {t.common.addressLines.map((line) => (
-                        <span key={line}>
-                          {line}
-                          <br />
-                        </span>
-                      ))}
-                    </address>
-                  </div>
-                </li>
-
-                <li>
-                  <div className="contact-info__icon">
-                    <Clock size={18} />
-                  </div>
-                  <div>
-                    <span className="tech-label">{c.regionsLabel}</span>
-                    <p className="contact-info__val">{t.common.hubs.join(' · ')}</p>
-                  </div>
-                </li>
-              </ul>
-            </div>
-          </motion.div>
-
+          {/* Three compact horizontal contact cards below both columns */}
           <motion.div
-            className="contact-form-panel"
+            className="contact-cards-row"
+            variants={staggerContainerVariants}
             initial={prefersReducedMotion ? false : 'hidden'}
             whileInView="visible"
-            viewport={{ once: true, amount: 0.05 }}
-            variants={fadeUpVariants}
-            custom={0.1}
+            viewport={{ once: true, amount: 0.1 }}
           >
-            <span className="eyebrow">{c.formEyebrow}</span>
-            <h2 className="heading-md" style={{ marginBottom: '0.5rem' }}>
-              {c.formHeading}
-            </h2>
-            <p className="lead" style={{ fontSize: '0.96rem', marginBottom: '1.75rem' }}>
-              {c.formSub}
-            </p>
-            <ContactForm defaultProduct={defaultProduct} />
+            <motion.article variants={fadeUpVariants} className="contact-strip-card">
+              <div className="contact-strip-card__icon" aria-hidden="true">
+                <Phone size={18} />
+              </div>
+              <div className="contact-strip-card__body">
+                <h2 className="contact-strip-card__title">{c.callUsLabel}</h2>
+                <a href={COMPANY.contact.phoneHref} className="contact-strip-card__val" dir="ltr">
+                  {COMPANY.contact.phone}
+                </a>
+              </div>
+            </motion.article>
+
+            <motion.article variants={fadeUpVariants} className="contact-strip-card">
+              <div className="contact-strip-card__icon" aria-hidden="true">
+                <Mail size={18} />
+              </div>
+              <div className="contact-strip-card__body">
+                <h2 className="contact-strip-card__title">{c.emailUsLabel}</h2>
+                <a href={COMPANY.contact.emailHref} className="contact-strip-card__val" dir="ltr">
+                  {COMPANY.contact.email}
+                </a>
+              </div>
+            </motion.article>
+
+            <motion.article
+              variants={fadeUpVariants}
+              className="contact-strip-card contact-strip-card--address"
+            >
+              <div className="contact-strip-card__icon" aria-hidden="true">
+                <MapPin size={18} />
+              </div>
+              <div className="contact-strip-card__body">
+                <h2 className="contact-strip-card__title">{c.headOfficeLabel}</h2>
+                <address className="contact-strip-card__address">
+                  {t.common.addressLines.join(' ')}
+                </address>
+              </div>
+            </motion.article>
           </motion.div>
         </div>
       </section>

@@ -5,16 +5,17 @@
   width: 100%;
   height: var(--nav-height);
   z-index: 100;
-  transition: background-color 0.35s ease, border-color 0.35s ease, backdrop-filter 0.35s ease;
+  transition: background-color 0.42s var(--ease-out-expo),
+    border-color 0.42s var(--ease-out-expo),
+    backdrop-filter 0.42s var(--ease-out-expo),
+    box-shadow 0.42s var(--ease-out-expo);
   border-bottom: 1px solid transparent;
 }
 
 .navbar--scrolled {
-  background-color: rgba(16, 20, 25, 0.94);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background-color: #0e1319;
   border-bottom-color: rgba(196, 203, 210, 0.16);
-  box-shadow: 0 12px 32px -16px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 12px 32px -16px rgba(0, 0, 0, 0.55);
 }
 
 .navbar__progress {
@@ -47,6 +48,12 @@
   height: 44px;
   width: auto;
   object-fit: contain;
+  transition: transform 0.28s var(--ease-out-expo), filter 0.28s ease;
+}
+
+.navbar__brand:hover .navbar__logo {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
 }
 
 .navbar__links {
@@ -119,7 +126,11 @@
   font-family: var(--font-mono);
   font-size: 0.74rem;
   letter-spacing: 0.06em;
-  transition: border-color 0.22s ease, background-color 0.22s ease, color 0.22s ease;
+  transition: border-color 0.22s ease,
+    background-color 0.22s ease,
+    color 0.22s ease,
+    transform 0.22s var(--ease-out-expo),
+    box-shadow 0.22s ease;
 }
 
 .lang-switcher__trigger:hover,
@@ -127,6 +138,8 @@
   border-color: var(--accent-blue);
   background-color: rgba(24, 34, 45, 0.96);
   color: var(--text-primary);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px -10px rgba(52, 126, 182, 0.45);
 }
 
 .lang-switcher__globe {
@@ -330,6 +343,27 @@
 .navbar__cta {
   white-space: nowrap;
   flex-shrink: 0;
+  transition: transform 0.25s var(--ease-out-expo),
+    box-shadow 0.25s ease,
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.navbar__cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px -10px rgba(52, 126, 182, 0.55);
+}
+
+.navbar__cta-arrow {
+  transition: transform 0.26s var(--ease-out-expo);
+}
+
+.navbar__cta:hover .navbar__cta-arrow {
+  transform: translate(3px, -3px);
+}
+
+[dir='rtl'] .navbar__cta:hover .navbar__cta-arrow.rtl-flip {
+  transform: scaleX(-1) translate(3px, -3px);
 }
 
 @media (max-width: 1180px) {
@@ -365,7 +399,7 @@
     height: 36px;
   }
 
-  .navbar__cta {
+  .navbar__actions .navbar__cta {
     display: none;
   }
 
