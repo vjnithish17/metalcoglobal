@@ -1,0 +1,55 @@
+.hero-scene,
+.hero-scene__fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  overflow: hidden;
+  background-color: var(--bg-primary);
+}
+
+.hero-scene__fallback-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 65% center;
+  opacity: 0.85;
+  filter: contrast(1.06);
+}
+
+.hero-scene__vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+      circle at 72% 48%,
+      transparent 18%,
+      rgba(16, 20, 25, 0.58) 62%,
+      rgba(16, 20, 25, 0.94) 100%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(16, 20, 25, 0.92) 0%,
+      rgba(16, 20, 25, 0.52) 45%,
+      transparent 82%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(16, 20, 25, 0.45) 0%,
+      transparent 22%,
+      transparent 75%,
+      rgba(16, 20, 25, 0.98) 100%
+    );
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .hero-scene__vignette {
+    background: linear-gradient(
+      180deg,
+      rgba(16, 20, 25, 0.52) 0%,
+      rgba(16, 20, 25, 0.42) 45%,
+      rgba(16, 20, 25, 0.95) 95%
+    );
+  }
+}

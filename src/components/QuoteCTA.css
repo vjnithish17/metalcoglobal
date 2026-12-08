@@ -1,0 +1,60 @@
+.quote-cta {
+  background: linear-gradient(180deg, var(--bg-charcoal) 0%, #0b0e12 100%);
+  color: var(--text-primary);
+  --surface-heading: var(--text-primary);
+  --surface-body: var(--text-secondary);
+  --surface-muted: var(--metal-silver);
+}
+
+.quote-cta__panel {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.45fr auto;
+  align-items: center;
+  gap: clamp(2rem, 4vw, 4rem);
+  padding: clamp(2.25rem, 5vw, 4.25rem);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--bg-navy) 0%, var(--bg-charcoal) 100%);
+  border: 1px solid rgba(196, 203, 210, 0.24);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.quote-cta__glow {
+  position: absolute;
+  inset: -40% auto auto -10%;
+  width: 460px;
+  height: 460px;
+  background: radial-gradient(circle, rgba(52, 126, 182, 0.22), transparent 65%);
+  pointer-events: none;
+}
+
+.quote-cta__content {
+  position: relative;
+  z-index: 1;
+}
+
+.quote-cta__heading {
+  max-width: 18ch;
+  margin-bottom: 1rem;
+  color: var(--bg-pure-white);
+}
+
+.quote-cta__text {
+  max-width: 56ch;
+  color: var(--metal-silver);
+}
+
+.quote-cta__actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+@media (max-width: 960px) {
+  .quote-cta__panel {
+    grid-template-columns: 1fr;
+  }
+}

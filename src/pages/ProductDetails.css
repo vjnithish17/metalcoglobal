@@ -1,0 +1,300 @@
+.product-detail__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--metal-silver);
+  margin-bottom: 2rem;
+  transition: color 0.2s ease;
+}
+
+.product-detail__back:hover {
+  color: var(--bg-pure-white);
+}
+
+.product-detail__top {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: clamp(2rem, 4.5vw, 4.5rem);
+  align-items: start;
+}
+
+.product-detail__viewer {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background-color: var(--bg-charcoal);
+  border: 1px solid var(--border-strong);
+  aspect-ratio: 4 / 3;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.25s var(--ease-out-expo);
+  transform-style: preserve-3d;
+  --rx: 0deg;
+  --ry: 0deg;
+  --mx: 50%;
+  --my: 50%;
+  transform: perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry));
+  will-change: transform;
+}
+
+.product-detail__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: var(--mx) var(--my);
+  transition: transform 0.45s var(--ease-out-expo);
+}
+
+.product-detail__viewer--zoomed .product-detail__img {
+  transform: scale(1.65);
+}
+
+.product-detail__viewer-light {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    360px circle at var(--mx) var(--my),
+    rgba(228, 232, 236, 0.18),
+    transparent 65%
+  );
+  pointer-events: none;
+}
+
+.product-detail__zoom-btn {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius-sm);
+  background-color: rgba(16, 20, 25, 0.86);
+  border: 1px solid var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--metal-brushed);
+}
+
+.product-detail__thumbs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.85rem;
+}
+
+.product-detail__thumb {
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  aspect-ratio: 4 / 3;
+  opacity: 0.65;
+  transition: opacity 0.25s ease, border-color 0.25s ease;
+}
+
+.product-detail__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-detail__thumb:hover,
+.product-detail__thumb--active {
+  opacity: 1;
+  border-color: var(--accent-blue);
+}
+
+.product-detail__tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.product-detail__title {
+  margin-bottom: 1rem;
+}
+
+.product-detail__overview {
+  margin-bottom: 1.75rem;
+}
+
+.product-detail__specs-box {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  padding: 1.15rem 1.25rem;
+  border-radius: var(--radius-md);
+  background-color: rgba(16, 20, 25, 0.55);
+  border: 1px solid var(--border-subtle);
+  margin-bottom: 1.5rem;
+}
+
+.product-detail__spec-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.product-detail__spec-row strong {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  color: var(--text-primary);
+}
+
+.product-detail__highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-bottom: 1.85rem;
+}
+
+.product-detail__highlights li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.93rem;
+  color: var(--text-secondary);
+}
+
+.product-detail__highlights svg {
+  color: var(--accent-blue);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.product-detail__cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+/* Lower Light Surface Panels */
+.product-detail__lower {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: start;
+}
+
+.product-detail__grades-panel,
+.product-detail__enquiry-panel {
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-pure-white);
+  border: 1px solid var(--border-light-strong);
+  box-shadow: var(--shadow-light-card);
+}
+
+.product-detail__grades-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 1.5rem;
+}
+
+.product-detail__grade-btn {
+  padding: 0.42rem 0.85rem;
+  font-size: 0.8rem;
+}
+
+.product-detail__grade-btn--active {
+  background-color: var(--accent-blue) !important;
+  border-color: var(--accent-blue) !important;
+  color: var(--bg-pure-white) !important;
+}
+
+.product-detail__note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-light-subtle);
+  font-size: 0.84rem;
+  color: var(--text-dark-secondary);
+}
+
+.product-detail__note svg {
+  color: var(--accent-orange);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.product-detail__form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.product-detail__form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: 1.35rem;
+}
+
+@media (max-width: 980px) {
+  .product-detail__top,
+  .product-detail__lower {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .product-detail__specs-box,
+  .product-detail__form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (hover: none) {
+  .product-detail__viewer {
+    transform: none;
+  }
+}
+
+/* Localized clickable breadcrumb & nav bar */
+.product-detail__nav-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.product-detail__nav-bar .product-detail__back {
+  margin-bottom: 0;
+}
+
+.product-detail__breadcrumb {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+  color: var(--metal-silver);
+}
+
+.product-detail__breadcrumb a {
+  color: var(--text-secondary);
+  transition: color 0.2s ease;
+}
+
+.product-detail__breadcrumb a:hover {
+  color: var(--text-primary);
+}
+
+.product-detail__breadcrumb [aria-current='page'] {
+  color: var(--text-primary);
+  font-weight: 500;
+}

@@ -1,0 +1,63 @@
+:root {
+  /* Core Multi-Surface Industrial Luxury Palette */
+  --bg-charcoal: #101419;
+  --bg-navy: #18222d;
+  --bg-primary: #101419;
+  --bg-secondary: #18222d;
+  --bg-card: #151c24;
+  --bg-elevated: #1e2936;
+
+  /* Light Silver & Pure White Surfaces */
+  --bg-silver-white: #f3f5f7;
+  --bg-pure-white: #ffffff;
+
+  /* Metallic Grey Surfaces */
+  --bg-metallic: #c4cbd2;
+  --bg-metallic-soft: #d5dce3;
+  --metal-silver: #c4cbd2;
+  --metal-brushed: #e4e8ec;
+  --metal-muted: #77838d;
+
+  /* Brand Accents */
+  --accent-blue: #347eb6;
+  --accent-blue-soft: rgba(52, 126, 182, 0.14);
+  --accent-orange: #d97736;
+  --accent-orange-soft: rgba(217, 119, 54, 0.14);
+
+  /* Typography Colors */
+  --text-primary: #f3f5f7;
+  --text-secondary: #c4cbd2;
+  --text-muted: #77838d;
+  --text-dark: #202830;
+  --text-dark-secondary: #4a5662;
+  --text-dark-muted: #67737e;
+
+  /* Borders & Hairlines */
+  --border-subtle: rgba(196, 203, 210, 0.16);
+  --border-strong: rgba(228, 232, 236, 0.28);
+  --border-light-subtle: rgba(32, 40, 48, 0.12);
+  --border-light-strong: rgba(32, 40, 48, 0.24);
+  --border-accent: rgba(52, 126, 182, 0.45);
+
+  /* Fonts */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Spacing & Layout */
+  --container-max: 1360px;
+  --container-pad: clamp(1.25rem, 4vw, 3.5rem);
+  --section-pad: clamp(4.5rem, 7.5vw, 8rem);
+  --nav-height: 82px;
+
+  /* Radii & Shadows */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --shadow-card: 0 22px 54px -18px rgba(16, 20, 25, 0.48);
+  --shadow-light-card: 0 18px 42px -16px rgba(16, 20, 25, 0.14);
+  --shadow-glow-blue: 0 0 38px -8px rgba(52, 126, 182, 0.34);
+
+  /* Transitions */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}

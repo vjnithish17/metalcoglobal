@@ -1,0 +1,298 @@
+.home-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: clamp(2.25rem, 4vw, 3.25rem);
+}
+
+/* Core Offerings */
+.home-offerings__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+/* About Preview */
+.home-about__grid {
+  display: grid;
+  grid-template-columns: 1fr 1.08fr;
+  align-items: center;
+  gap: clamp(2.25rem, 5vw, 5rem);
+}
+
+.home-about__frame {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-charcoal);
+  box-shadow: var(--shadow-card);
+}
+
+.home-about__img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  filter: contrast(1.04) brightness(0.94);
+}
+
+.home-about__badge {
+  padding: 1.15rem 1.4rem;
+  background-color: rgba(16, 20, 25, 0.96);
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.home-about__badge strong {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--metal-brushed);
+}
+
+.home-about__heading {
+  margin-bottom: 1.4rem;
+}
+
+.home-about__paragraphs {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  margin-bottom: 2rem;
+}
+
+.home-about__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+/* Industries Grid */
+.home-industries__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.home-industries__grid > :first-child {
+  grid-column: span 2;
+  aspect-ratio: auto;
+  min-height: 290px;
+}
+
+/* Global Material Supply */
+.home-supply {
+  position: relative;
+  padding-block: clamp(5.5rem, 9vw, 9rem);
+  overflow: hidden;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.home-supply__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.home-supply__img {
+  width: 100%;
+  height: 118%;
+  object-fit: cover;
+  filter: brightness(0.45) contrast(1.08);
+}
+
+.home-supply__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(16, 20, 25, 0.95) 0%,
+    rgba(16, 20, 25, 0.8) 55%,
+    rgba(16, 20, 25, 0.65) 100%
+  );
+}
+
+.home-supply__inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: clamp(2rem, 4vw, 4rem);
+}
+
+.home-supply__heading {
+  margin-bottom: 1.1rem;
+}
+
+.home-supply__desc {
+  margin-bottom: 2rem;
+  max-width: 52ch;
+}
+
+.home-supply__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+.home-supply__preview {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background-color: rgba(16, 20, 25, 0.94);
+  box-shadow: var(--shadow-card);
+}
+
+.home-supply__preview-img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.home-supply__preview-cap {
+  padding: 1rem 1.25rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.home-supply__preview-cap p {
+  margin-top: 0.25rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  color: var(--metal-brushed);
+}
+
+/* Why Metalco — Metallic Grey Hairline Specification Strip */
+.home-why__strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid rgba(32, 40, 48, 0.28);
+  border-bottom: 1px solid rgba(32, 40, 48, 0.2);
+}
+
+.home-why__cell {
+  position: relative;
+  padding: 2.25rem 1.75rem;
+  border-right: 1px solid rgba(32, 40, 48, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  transition: background-color 0.3s ease;
+}
+
+.home-why__cell:last-child {
+  border-right: none;
+}
+
+.home-why__cell::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 100%;
+  height: 2.5px;
+  background: linear-gradient(90deg, var(--accent-blue), var(--bg-navy));
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.38s var(--ease-out-expo);
+}
+
+.home-why__cell:hover {
+  background-color: rgba(255, 255, 255, 0.36);
+}
+
+.home-why__cell:hover::before {
+  transform: scaleX(1);
+}
+
+.home-why__cell-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.65rem;
+}
+
+.home-why__icon {
+  color: var(--bg-navy);
+}
+
+.home-why__metric {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 2.8vw, 2.55rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--bg-charcoal);
+}
+
+.home-why__title {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.home-why__desc {
+  font-size: 0.91rem;
+  line-height: 1.58;
+  color: var(--surface-body);
+}
+
+@media (max-width: 1120px) {
+  .home-offerings__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-industries__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-industries__grid > :first-child {
+    grid-column: span 2;
+  }
+
+  .home-why__strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-why__cell:nth-child(2) {
+    border-right: none;
+  }
+
+  .home-why__cell:nth-child(-n+2) {
+    border-bottom: 1px solid rgba(32, 40, 48, 0.16);
+  }
+}
+
+@media (max-width: 900px) {
+  .home-about__grid,
+  .home-supply__inner {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .home-offerings__grid,
+  .home-industries__grid,
+  .home-why__strip {
+    grid-template-columns: 1fr;
+  }
+
+  .home-industries__grid > :first-child {
+    grid-column: span 1;
+  }
+
+  .home-why__cell {
+    border-right: none;
+    border-bottom: 1px solid rgba(32, 40, 48, 0.16);
+    padding: 1.65rem 0;
+  }
+
+  .home-why__cell:last-child {
+    border-bottom: none;
+  }
+}

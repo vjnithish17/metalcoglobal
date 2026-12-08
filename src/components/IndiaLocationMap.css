@@ -1,0 +1,266 @@
+.india-map-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 0.96;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid rgba(52, 126, 182, 0.22);
+  background: radial-gradient(
+      circle at 48% 49%,
+      rgba(255, 255, 255, 0.98) 0%,
+      rgba(227, 243, 252, 0.96) 44%,
+      rgba(195, 229, 247, 0.95) 86%,
+      rgba(209, 236, 250, 0.98) 100%
+    );
+  box-shadow: 0 22px 48px -20px rgba(24, 34, 45, 0.22),
+    inset 0 0 42px rgba(255, 255, 255, 0.65);
+  perspective: 1100px;
+}
+
+.india-map-glow {
+  position: absolute;
+  inset: -10%;
+  background: radial-gradient(
+      circle at 46% 52%,
+      rgba(56, 173, 222, 0.22) 0%,
+      rgba(56, 173, 222, 0.08) 42%,
+      transparent 72%
+    );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.india-map-sheen {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    360px circle at var(--map-mx, 50%) var(--map-my, 50%),
+    rgba(255, 255, 255, 0.42),
+    rgba(56, 173, 222, 0.08) 40%,
+    transparent 68%
+  );
+  pointer-events: none;
+  z-index: 3;
+  transition: opacity 0.35s ease;
+}
+
+.india-map-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+}
+
+/* Fallback 2.5D Interactive SVG Stage (when WebGL/reduced-motion active or during lazy mount) */
+.india-map-svg-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  transform-style: preserve-3d;
+  transition: transform 0.35s var(--ease-out-expo);
+  animation: mapGentleFloat 6.5s ease-in-out infinite;
+}
+
+.india-map-svg-stage--static {
+  animation: none;
+}
+
+@keyframes mapGentleFloat {
+  0%, 100% {
+    transform: rotateX(var(--map-rx, 3deg)) rotateY(var(--map-ry, -2deg)) translateY(0px);
+  }
+  50% {
+    transform: rotateX(var(--map-rx, 3deg)) rotateY(var(--map-ry, -2deg)) translateY(-5px);
+  }
+}
+
+.india-map-svg {
+  width: 96%;
+  height: 96%;
+  filter: drop-shadow(0 16px 24px rgba(32, 58, 84, 0.16));
+}
+
+.india-map-state {
+  stroke: #859bae;
+  stroke-width: 1.1;
+  stroke-linejoin: round;
+  transition: fill 0.25s ease;
+}
+
+.india-map-state:hover {
+  fill: #ffffff;
+}
+
+.india-map-ring {
+  fill: none;
+  stroke: rgba(45, 162, 212, 0.2);
+  stroke-width: 1.4;
+}
+
+.india-map-ring--dashed {
+  stroke-dasharray: 7 8;
+  stroke: rgba(36, 151, 199, 0.34);
+  transform-origin: 475px 495px;
+  animation: mapRingRotate 48s linear infinite;
+}
+
+@keyframes mapRingRotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.india-map-arc {
+  fill: none;
+  stroke: #24a4d1;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-dasharray: 6 6;
+  animation: mapDashFlow 18s linear infinite;
+}
+
+.india-map-arc--secondary {
+  stroke: rgba(36, 164, 209, 0.52);
+  stroke-width: 1.5;
+}
+
+@keyframes mapDashFlow {
+  to {
+    stroke-dashoffset: -180;
+  }
+}
+
+.india-map-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mapPinPulse 2.4s ease-out infinite;
+}
+
+@keyframes mapPinPulse {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.72;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+/* Pill labels anchored to markers (used seamlessly by both WebGL <Html> and SVG pins) */
+.india-map-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.28rem 0.62rem;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(52, 126, 182, 0.24);
+  box-shadow: 0 6px 16px -6px rgba(16, 28, 42, 0.28);
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: #18222d;
+  white-space: nowrap;
+  user-select: none;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.india-map-pill--hq {
+  background-color: #132842;
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  font-size: 0.78rem;
+  padding: 0.34rem 0.78rem;
+  box-shadow: 0 10px 22px -6px rgba(19, 40, 66, 0.48);
+}
+
+.india-map-pill--facility {
+  font-size: 0.68rem;
+  padding: 0.22rem 0.54rem;
+  color: #202830;
+}
+
+.india-map-pill--active {
+  transform: scale(1.06);
+  border-color: #1898c6;
+  box-shadow: 0 10px 22px -6px rgba(24, 152, 198, 0.42);
+}
+
+.india-map-pill__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #1a9ac7;
+  flex-shrink: 0;
+}
+
+.india-map-pill--hq .india-map-pill__dot {
+  background-color: #4cc9f0;
+}
+
+/* Relative placement matching uploaded screenshot */
+.india-map-pill--left {
+  transform: translate(calc(-100% - 11px), -50%);
+}
+
+.india-map-pill--right {
+  transform: translate(11px, -50%);
+}
+
+.india-map-pill--top-right {
+  transform: translate(11px, calc(-100% - 7px));
+}
+
+.india-map-pill--left.india-map-pill--active {
+  transform: translate(calc(-100% - 13px), -50%) scale(1.06);
+}
+
+.india-map-pill--right.india-map-pill--active {
+  transform: translate(13px, -50%) scale(1.06);
+}
+
+.india-map-pill--top-right.india-map-pill--active {
+  transform: translate(13px, calc(-100% - 9px)) scale(1.06);
+}
+
+@media (max-width: 600px) {
+  .india-map-pill {
+    font-size: 0.66rem;
+    padding: 0.2rem 0.48rem;
+  }
+
+  .india-map-pill--hq {
+    font-size: 0.7rem;
+    padding: 0.26rem 0.62rem;
+  }
+
+  .india-map-pill--facility {
+    font-size: 0.6rem;
+    padding: 0.18rem 0.44rem;
+  }
+
+  .india-map-pill--left {
+    transform: translate(calc(-100% - 8px), -50%);
+  }
+
+  .india-map-pill--right {
+    transform: translate(8px, -50%);
+  }
+
+  .india-map-pill--top-right {
+    transform: translate(8px, calc(-100% - 5px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .india-map-svg-stage,
+  .india-map-ring--dashed,
+  .india-map-arc,
+  .india-map-pulse {
+    animation: none !important;
+  }
+}
